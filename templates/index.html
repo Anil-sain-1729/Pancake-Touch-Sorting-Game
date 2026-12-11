@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pancake Touch Sorting Game</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div><p class="eyebrow">DSA INTERACTIVE GAME</p><h1>🥞 Pancake Sorting</h1>
+      <p class="subtitle">Touch any pancake line to flip it and everything above it.</p></div>
+      <div class="difficulty"><label for="level">Difficulty</label>
+        <select id="level">
+          <option value="4">Easy · 4 pancakes</option>
+          <option value="5" selected>Medium · 5 pancakes</option>
+          <option value="6">Hard · 6 pancakes</option>
+          <option value="8">Expert · 8 pancakes</option>
+        </select>
+      </div>
+    </header>
+    <section class="stats">
+      <div class="stat"><span>Moves</span><strong id="moves">0</strong></div>
+      <div class="stat"><span>Score</span><strong id="score">1000</strong></div>
+      <div class="stat"><span>Goal</span><strong>Small → Large</strong></div>
+    </section>
+    <section class="game-card">
+      <div class="instructions"><div><h2>Your pancake stack</h2>
+        <p>Tap/click a line. That pancake and all pancakes above it will flip.</p></div>
+        <span class="hint">TOP ↑</span></div>
+      <div id="stack" class="stack" aria-label="Interactive pancake stack"></div>
+      <div class="base"></div>
+      <p id="message" class="message" aria-live="polite">Tap a pancake line to begin. The top line cannot be flipped.</p>
+      <button id="restart" class="secondary">↻ New game</button>
+    </section>
+    <section class="bottom-grid">
+      <article class="panel"><h3>How to play</h3><ol>
+        <li>Tap any pancake except the top one.</li>
+        <li>The selected pancake and all pancakes above it reverse their order.</li>
+        <li>Sort the stack from smallest at the top to largest at the bottom.</li>
+        <li>Use as few moves as possible to earn a higher score.</li>
+      </ol></article>
+      <article class="panel"><h3>🏆 Best scores</h3><ol id="leaderboard"><li>Loading…</li></ol></article>
+    </section>
+    <footer>HTML · CSS · JavaScript · Python Flask</footer>
+  </main>
+  <div id="winModal" class="modal hidden"><div class="modal-content">
+    <div class="trophy">🏆</div><h2>Perfectly sorted!</h2><p id="winText"></p>
+    <label for="playerName">Enter your name to save your score</label>
+    <input id="playerName" maxlength="20" placeholder="Your name">
+    <button id="saveScore" class="primary">Save score</button>
+    <button id="playAgain" class="secondary">Play again</button>
+    <p id="saveStatus" class="save-status"></p>
+  </div></div>
+  <script src="{{ url_for('static', filename='game.js') }}"></script>
+</body></html>
